@@ -1,0 +1,53 @@
+<html>
+    <head>
+            <style>
+                .clk{
+                    display: flex;
+                     justify-content: center; 
+                     align-items: center;
+                     color: blue;
+                     margin: 150px;
+                     
+                  }
+            </style>
+    </head>
+    <body>
+        <center>
+            <div>
+            <h1 style="color: brown;">My Digital Clock</h1>
+            </div>
+            <div></div>
+        <h1 id="clock" class="clk" style="border: 1px solid black; border-width: 5px; background-color: rgb(255, 255, 0); border-radius: 50%;padding: auto;"></h1>
+        </center>
+        <script>
+            function myclock(){
+            let now = new Date();
+            let h= now.getHours();
+            let m= now.getMinutes();
+            let s= now.getSeconds();
+            let mer="AM";
+            if(h>=12)
+            {
+                mer="PM"
+            }
+            if(h>12)
+            {
+                h=h-12;
+            }
+            
+            if(h<10){
+                h="0"+h;
+            }
+            if(m<10){
+                m="0"+m;
+            }
+            if(s<10){
+                s="0"+s;
+            }
+            document.getElementById("clock").innerHTML= h + ":" + m + ":" + s + mer ;
+            
+            }
+            setInterval(myclock,1000);
+        </script>
+    </body>
+</html>
